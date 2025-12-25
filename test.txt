@@ -1,0 +1,22 @@
+这个`git pull`失败的核心原因是**本地仓库与远程仓库的提交历史无关联（Unrelated Histories）**——两者的提交记录没有共同的祖先节点（常见场景：本地是新建仓库后手动添加了文件，而远程是独立创建的仓库；或本地/远程仓库被重新初始化过）。
+
+
+### 解决建议
+可根据实际需求选择以下方案：
+1. **以远程仓库内容为准（覆盖本地）**
+   若本地内容无需保留，执行：
+   ```bash
+   # 备份本地需保留的文件（若有）
+   git fetch origin main
+   git reset --hard origin/main
+   ```
+
+2. **保留本地内容并强制合并**
+   若需要保留本地内容，允许不相关历史合并：
+   ```bash
+   # 强制拉取并合并不相关历史
+   git pull origin main --allow-unrelated-histories
+   # 解决冲突后提交
+   git add .
+   git commit -m "Merge origin/main (allow unrelated histories)"
+   ```
